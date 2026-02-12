@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>节目库 | 车俊焕花滑节目集</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+        }
+        body {
+            background-color: #f8fafc;
+            color: #333;
+            line-height: 1.6;
+        }
+        /* 导航栏样式（和首页一致，保证统一） */
+        .nav {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1e88e5;
+            text-decoration: none;
+        }
+        .logo span {
+            color: #7cb342;
+        }
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        .nav-menu li {
+            margin-left: 30px;
+        }
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-menu a:hover {
+            color: #1e88e5;
+        }
+        /* 节目库标题 */
+        .programs-title {
+            max-width: 1200px;
+            margin: 50px auto 30px;
+            padding: 0 20px;
+            text-align: center;
+        }
+        .programs-title h2 {
+            font-size: 36px;
+            color: #1e88e5;
+            margin-bottom: 10px;
+        }
+        .programs-title p {
+            font-size: 18px;
+            color: #666;
+        }
+        /* 节目卡片样式（左图右文） */
+        .programs-container {
+            max-width: 1200px;
+            margin: 0 auto 80px;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        .program-card {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s;
+            display: flex;
+            cursor: pointer; /* 点击提示 */
+        }
+        .program-card:hover {
+            transform: translateY(-5px);
+        }
+        /* 左侧图片区域 */
+        .program-img {
+            width: 35%;
+            height: 280px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .program-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .program-card:hover .program-img img {
+            transform: scale(1.05);
+        }
+        /* 右侧文字介绍区域 */
+        .program-content {
+            width: 65%;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .program-content h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #1e88e5;
+            display: flex;
+            align-items: center;
+        }
+        .program-content h3::after {
+            content: "👉 点击查看视频";
+            font-size: 16px;
+            color: #7cb342;
+            margin-left: 15px;
+            font-weight: normal;
+        }
+        .program-content .info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+            font-size: 15px;
+            color: #666;
+        }
+        .program-content .desc {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #444;
+            flex-grow: 1;
+        }
+        /* 视频弹窗样式 */
+        .video-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .video-container {
+            width: 100%;
+            max-width: 900px;
+            position: relative;
+        }
+        /* 关闭弹窗按钮 */
+        .close-btn {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: #fff;
+            font-size: 24px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 5px 10px;
+        }
+        /* 视频尺寸控制 */
+        .video-container iframe, .video-container video {
+            width: 100%;
+            height: 500px;
+            border-radius: 10px;
+            border: none;
+        }
+        /* 底部样式 */
+        .footer {
+            background-color: #333;
+            color: #fff;
+            padding: 40px 0;
+            text-align: center;
+        }
+        .footer p {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        /* 响应式样式（手机适配，恢复上下布局） */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+            }
+            .nav-menu {
+                margin-top: 15px;
+            }
+            .nav-menu li {
+                margin: 0 10px;
+            }
+            .programs-title h2 {
+                font-size: 30px;
+            }
+            /* 手机端改为上下布局 */
+            .program-card {
+                flex-direction: column;
+            }
+            .program-img, .program-content {
+                width: 100%;
+            }
+            .program-img {
+                height: 220px;
+            }
+            .program-content {
+                padding: 20px;
+            }
+            .program-content h3 {
+                font-size: 22px;
+            }
+            .program-content h3::after {
+                font-size: 14px;
+            }
+            /* 手机端视频尺寸适配 */
+            .video-container iframe, .video-container video {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">车俊焕<span>花滑节目集</span></a>
+            <ul class="nav-menu">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="programs.html" style="color: #1e88e5;">节目库</a></li>
+                <li><a href="photos.html">精彩瞬间</a></li>
+                <li><a href="highlights.html">节目亮点</a></li>
+                <li><a href="about.html">关于</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 节目库标题 -->
+    <div class="programs-title">
+        <h2>车俊焕 花滑节目库</h2>
+        <p>按赛季分类，记录每一段冰上演绎的精彩</p>
+    </div>
+
+    <!-- 节目卡片（左图右文） -->
+    <div class="programs-container">
+        <!-- 2025-2026赛季 短节目（点击弹出视频） -->
+        <div class="program-card" onclick="openVideo('video1')">
+            <div class="program-img">
+                <img src="https://example.com/program-2025-sp.jpg" alt="2025-2026赛季短节目"> <!-- 替换为节目截图链接 -->
+            </div>
+            <div class="program-content">
+                <h3>2025-2026 短节目</h3>
+                <div class="info">
+                    <span>曲目：《River Flows in You》（你的心河）</span>
+                    <span>编曲：Yiruma</span>
+                    <span>最高分数：92.72</span>
+                </div>
+                <p class="desc">本赛季短节目选用经典抒情曲目，车俊焕用细腻的滑行和柔和的肢体语言，将曲目中的温柔与治愈演绎得淋漓尽致。节目中包含后内点冰三周接后外点冰三周（3F+3T）、后外点冰三周（3T）、勾手三周（3Lz）三个跳跃，衔接流畅，情感表达饱满，完美展现了他的滑行优势和艺术感染力。</p>
+            </div>
+        </div>
+
+        <!-- 2025-2026赛季 自由滑（点击弹出视频） -->
+        <div class="program-card" onclick="openVideo('video2')">
+            <div class="program-img">
+                <img src="https://example.com/program-2025-fs.jpg" alt="2025-2026赛季自由滑"> <!-- 替换为节目截图链接 -->
+            </div>
+            <div class="program-content">
+                <h3>2025-2026 自由滑</h3>
+                <div class="info">
+                    <span>曲目：《Les Misérables》（悲惨世界）选段</span>
+                    <span>编曲：Claude-Michel Schönberg</span>
+                    <span>最高分数：185.36</span>
+                </div>
+                <p class="desc">自由滑选用经典音乐剧《悲惨世界》选段，曲目旋律恢弘大气，情感层次丰富。车俊焕在节目中融入了更多力量感的动作，跳跃难度升级，包含后外点冰四周（4T）、后内结环四周（4S）等高质量四周跳，同时用精准的肢体表达，传递出曲目背后的挣扎与希望，兼具技术与艺术美感。</p>
+            </div>
+        </div>
+
+        <!-- 2024-2025赛季 短节目（点击弹出视频） -->
+        <div class="program-card" onclick="openVideo('video3')">
+            <div class="program-img">
+                <img src="https://example.com/program-2024-sp.jpg" alt="2024-2025赛季短节目"> <!-- 替换为节目截图链接 -->
+            </div>
+            <div class="program-content">
+                <h3>2024-2025 短节目</h3>
+                <div class="info">
+                    <span>曲目：《Shape of You》</span>
+                    <span>编曲：Ed Sheeran</span>
+                    <span>最高分数：90.15</span>
+                </div>
+                <p class="desc">不同于以往的抒情风格，本赛季短节目选用动感十足的流行曲目，车俊焕突破自我，展现了轻快灵动的一面。节目节奏明快，跳跃衔接紧凑，后外点冰三周接后内点冰三周（3T+3F）的衔接流畅自如，滑行步伐轻盈，充分展现了他的技术灵活性和节目驾驭能力。</p>
+            </div>
+        </div>
+
+        <!-- 2024-2025赛季 自由滑（点击弹出视频） -->
+        <div class="program-card" onclick="openVideo('video4')">
+            <div class="program-img">
+                <img src="https://example.com/program-2024-fs.jpg" alt="2024-2025赛季自由滑"> <!-- 替换为节目截图链接 -->
+            </div>
+            <div class="program-content">
+                <h3>2024-2025 自由滑</h3>
+                <div class="info">
+                    <span>曲目：《The Phantom of the Opera》（歌剧魅影）选段</span>
+                    <span>编曲：Andrew Lloyd Webber</span>
+                    <span>最高分数：182.58</span>
+                </div>
+                <p class="desc">节目选用经典歌剧曲目，车俊焕用深沉的情感和有力的动作，演绎出歌剧魅影中的神秘与深情。节目包含多个高难度跳跃，后外结环四周（4Lo）的完成质量极高，旋转动作标准优美，滑行步伐与旋律完美契合，展现了他成熟的节目驾驭能力和深厚的艺术功底。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 视频弹窗（默认隐藏，点击节目卡片显示） -->
+    <div class="video-modal" id="videoModal">
+        <div class="video-container">
+            <button class="close-btn" onclick="closeVideo()">×</button>
+            <!-- 视频容器：替换下面的链接为自己喜欢的视频链接即可 -->
+            <div id="video1" class="video-item" style="display:none;">
+                <!-- 方式1：嵌入本地视频（视频文件和html放在同一个文件夹，替换文件名） -->
+                <video controls>
+                    <source src="2025-2026短节目.mp4" type="video/mp4">
+                    您的浏览器不支持视频播放，请更换浏览器重试
+                </video>
+                <!-- 方式2：嵌入在线视频（比如B站、YouTube，替换iframe链接） -->
+               <!-- <iframe src="https://player.bilibili.com/player.html?aid=xxxxxx" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe> -->
+            </div>
+            <div id="video2" class="video-item" style="display:none;">
+                <video controls>
+                    <source src="2025-2026自由滑.mp4" type="video/mp4">
+                    您的浏览器不支持视频播放，请更换浏览器重试
+                </video>
+            </div>
+            <div id="video3" class="video-item" style="display:none;">
+                <video controls>
+                    <source src="2024-2025短节目.mp4" type="video/mp4">
+                    您的浏览器不支持视频播放，请更换浏览器重试
+                </video>
+            </div>
+            <div id="video4" class="video-item" style="display:none;">
+                <video controls>
+                    <source src="2024-2025自由滑.mp4" type="video/mp4">
+                    您的浏览器不支持视频播放，请更换浏览器重试
+                </video>
+            </div>
+        </div>
+    </div>
+
+    <!-- 视频控制脚本（无需修改） -->
+    <script>
+        // 打开视频弹窗，显示对应节目视频
+        function openVideo(videoId) {
+            // 隐藏所有视频，显示当前选中的视频
+            const allVideos = document.getElementsByClassName('video-item');
+            for(let i=0; i<allVideos.length; i++) {
+                allVideos[i].style.display = 'none';
+            }
+            document.getElementById(videoId).style.display = 'block';
+            // 显示弹窗
+            document.getElementById('videoModal').style.display = 'flex';
+            // 禁止页面滚动
+            document.body.style.overflow = 'hidden';
+        }
+        // 关闭视频弹窗
+        function closeVideo() {
+            document.getElementById('videoModal').style.display = 'none';
+            // 恢复页面滚动
+            document.body.style.overflow = 'auto';
+            // 暂停视频播放（避免关闭后仍有声音）
+            const videos = document.getElementsByTagName('video');
+            for(let i=0; i<videos.length; i++) {
+                videos[i].pause();
+            }
+        }
+        // 点击弹窗空白处关闭视频
+        document.getElementById('videoModal').onclick = function(e) {
+            if(e.target === this) {
+                closeVideo();
+            }
+        }
+    </script>
+
+    <!-- 底部 -->
+    <footer class="footer">
+        <p>车俊焕 花滑节目介绍网站 | 仅供粉丝交流学习使用</p>
+        <p>© 2026 热爱不熄，滑行不止</p>
+    </footer>
+</body>
+</html>

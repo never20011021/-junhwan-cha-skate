@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>车俊焕 | 花滑节目集</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+        }
+        body {
+            background-color: #f8fafc;
+            color: #333;
+            line-height: 1.6;
+        }
+        /* 导航栏样式 */
+        .nav {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1e88e5;
+            text-decoration: none;
+        }
+        .logo span {
+            color: #7cb342;
+        }
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        .nav-menu li {
+            margin-left: 30px;
+        }
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-menu a:hover {
+            color: #1e88e5;
+        }
+        /* 封面样式 */
+        .cover {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.2)), url("https://example.com/junhwan-cover.jpg"); /* 替换为车俊焕高清封面图链接 */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-align: center;
+            padding: 0 20px;
+        }
+        .cover-content h1 {
+            font-size: 50px;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        .cover-content p {
+            font-size: 20px;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            text-shadow: 0 1px 5px rgba(0,0,0,0.3);
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #1e88e5;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 18px;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #1976d2;
+        }
+        /* 简介样式 */
+        .intro {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 50px;
+        }
+        .intro-img {
+            flex: 1;
+            min-width: 300px;
+        }
+        .intro-img img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .intro-text {
+            flex: 2;
+            min-width: 300px;
+        }
+        .intro-text h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #1e88e5;
+        }
+        .intro-text p {
+            font-size: 18px;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        /* 底部样式 */
+        .footer {
+            background-color: #333;
+            color: #fff;
+            padding: 40px 0;
+            text-align: center;
+        }
+        .footer p {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        /* 响应式样式（手机适配） */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+            }
+            .nav-menu {
+                margin-top: 15px;
+            }
+            .nav-menu li {
+                margin: 0 10px;
+            }
+            .cover-content h1 {
+                font-size: 35px;
+            }
+            .cover-content p {
+                font-size: 18px;
+            }
+            .intro {
+                margin: 50px auto;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">车俊焕<span>花滑节目集</span></a>
+            <ul class="nav-menu">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="programs.html">节目库</a></li>
+                <li><a href="photos.html">精彩瞬间</a></li>
+                <li><a href="highlights.html">节目亮点</a></li>
+                <li><a href="about.html">关于</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 封面 -->
+    <section class="cover">
+        <div class="cover-content">
+            <h1>车俊焕 Junhwan Cha</h1>
+            <p>以冰为刃，以舞为诗，每一段节目都是与自我的对话，每一次滑行都藏着热爱与坚持</p>
+            <a href="programs.html" class="btn">查看全部节目</a>
+        </div>
+    </section>
+
+    <!-- 简介 -->
+    <section class="intro">
+        <div class="intro-img">
+            <img src="https://example.com/junhwan-intro.jpg" alt="车俊焕赛场照片"> <!-- 替换为车俊焕赛场图链接 -->
+        </div>
+        <div class="intro-text">
+            <h2>关于 车俊焕</h2>
+            <p>车俊焕（Junhwan Cha），1999年10月21日出生于韩国首尔，韩国男子花样滑冰单人滑运动员，被誉为“韩国花滑男单希望之星”。</p>
+            <p>他自幼接触花样滑冰，凭借细腻的滑行技术、饱满的情感表达和稳定的跳跃发挥，在世界赛场上崭露头角，多次斩获国际滑联大奖赛分站赛奖牌、四大洲锦标赛奖牌，更是韩国首位获得花样滑冰世锦赛男单奖牌的选手。</p>
+            <p>车俊焕的节目兼具技术难度与艺术美感，他擅长用滑行和肢体语言传递曲目情感，无论是抒情向的慢节奏曲目，还是动感十足的快节奏作品，都能演绎出独特的个人风格，深受全球花滑粉丝的喜爱。</p>
+        </div>
+    </section>
+
+    <!-- 底部 -->
+    <footer class="footer">
+        <p>车俊焕 花滑节目介绍网站 | 仅供粉丝交流学习使用</p>
+        <p>© 2026 热爱不熄，滑行不止</p>&#xA;    &lt;/footer&gt;&#xA;&lt;/body&gt;&#xA;&lt;/html&gt;

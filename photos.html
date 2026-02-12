@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>精彩瞬间 | 车俊焕花滑节目集</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+        }
+        body {
+            background-color: #f8fafc;
+            color: #333;
+            line-height: 1.6;
+        }
+        /* 导航栏样式 */
+        .nav {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1e88e5;
+            text-decoration: none;
+        }
+        .logo span {
+            color: #7cb342;
+        }
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        .nav-menu li {
+            margin-left: 30px;
+        }
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-menu a:hover {
+            color: #1e88e5;
+        }
+        /* 标题样式 */
+        .photos-title {
+            max-width: 1200px;
+            margin: 50px auto 30px;
+            padding: 0 20px;
+            text-align: center;
+        }
+        .photos-title h2 {
+            font-size: 36px;
+            color: #1e88e5;
+            margin-bottom: 10px;
+        }
+        .photos-title p {
+            font-size: 18px;
+            color: #666;
+        }
+        /* 图片画廊样式 */
+        .photos-container {
+            max-width: 1200px;
+            margin: 0 auto 80px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .photo-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .photo-item:hover {
+            transform: translateY(-5px);
+        }
+        .photo-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .photo-item:hover img {
+            transform: scale(1.05);
+        }
+        .photo-desc {
+            padding: 15px;
+            background-color: #fff;
+            font-size: 14px;
+            color: #666;
+            text-align: center;
+        }
+        /* 底部样式 */
+        .footer {
+            background-color: #333;
+            color: #fff;
+            padding: 40px 0;
+            text-align: center;
+        }
+        .footer p {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        /* 响应式样式 */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+            }
+            .nav-menu {
+                margin-top: 15px;
+            }
+            .nav-menu li {
+                margin: 0 10px;
+            }
+            .photos-title h2 {
+                font-size: 30px;
+            }
+            .photos-container {
+                grid-template-columns: 1fr;
+            }
+            .photo-item img {
+                height: 300px;
+            }
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    <!-- 导航栏 -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">车俊焕<span>花滑节目集</span></a>
+            <ul class="nav-menu">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="programs.html">节目库</a></li>
+                <li><a href="photos.html" style="color: #1e88e5;">精彩瞬间</a></li>
+                <li><a href="highlights.html">节目亮点</a></li>
+                <li><a href="about.html">关于</a></li>
+            </ul>
+        &lt;/div&gt;
+    &lt;/nav&gt;
+
+    <!-- 标题 -->
+    <div class="photos-title">
+        <h2>车俊焕 冰上精彩瞬间</h2>
+        <p>定格每一次跳跃、每一段滑行的美好，记录他在冰上的热爱与光芒&lt;/p&gt;
+    &lt;/div&gt;
+
+    <!-- 图片画廊 -->
+    <div class="photos-container">
+        <div class="photo-item">
+            <img src="https://example.com/photo1.jpg" alt="车俊焕跳跃瞬间"&gt; <!-- 替换为高清图链接 -->
+            <div class="photo-desc">2025-2026赛季 短节目 3F+3T 跳跃瞬间</div>
+        </div>
+        <div class="photo-item">
+            <img src="https://example.com/photo2.jpg" alt="车俊焕旋转瞬间"&gt; <!-- 替换为高清图链接 -->
+            <div class="photo-desc">2025-2026赛季 自由滑 燕式旋转</div>
+        </div>
+        <div class="photo-item">
+            <img src="https://example.com/photo3.jpg" alt="车俊焕滑行瞬间"><!-- 替换为高清图链接 -->
+            <div class="photo-desc">2025中国杯 短节目 滑行特写</div>
+        </div>
+        <div class="photo-item">
+            <img src="https://example.com/photo4.jpg" alt="车俊焕节目结束瞬间"&gt; <!-- 替换为高清图链接 -->
+            <div class="photo-desc">2025世锦赛 自由滑 结束pose</div>
+        </div>
+        <div class="photo-item">
+            <img src="https://example.com/photo5.jpg" alt="车俊焕微笑瞬间"><!-- 替换为高清图链接 -->
+            <div class="photo-desc">赛后谢幕 温柔微笑瞬间</div>
+        </div>
+        <div class="photo-item">
+            <img src="https://example.com/photo6.jpg" alt="车俊焕高难度跳跃"&gt; <!-- 替换为高清图链接 -->
+            <div class="photo-desc">2025-2026赛季 自由滑 4S 跳跃瞬间</div>
+        </div>
+    &lt;/div&gt;
+
+    <!-- 底部 -->
+    <footer class="footer">
+        <p>车俊焕 花滑节目介绍网站 | 仅供粉丝交流学习使用</p>
+        <p>© 2026 热爱不熄，滑行不止</p>
+    </footer>
+</body>
+</html>
